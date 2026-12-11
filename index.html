@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202329">
+<title>Fold Atlas · Polyhedron unfolding studio</title>
+<style>
+:root{color-scheme:light;--ink:#22242a;--quiet:#60636d;--line:#d9dadf;--violet:#6756ae;--lilac:#c8bdff;--paper:#f6f6f4;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-family:Inter,"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #8265d8;outline-offset:3px}button{border:0;background:none}button:hover{filter:brightness(.96)}button:disabled{cursor:default}.sprites{position:absolute;width:0;height:0;overflow:hidden}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.mast{background:#222428;color:#fff}.mast-in{max-width:1680px;margin:auto;min-height:70px;padding:0 clamp(20px,3.2vw,58px);display:flex;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-1.05px;font-weight:645;white-space:nowrap}.brand-mark{display:grid;place-items:center;color:#c7b8ff}.brand-mark .icon{width:37px;height:37px;stroke-width:1.45}.mast-divider{height:20px;width:1px;background:#4c4d52}.mast-desc{font-size:14px;color:#c3c4c9}.mast-actions{display:flex;align-items:center;gap:20px;margin-left:auto}.guide-btn,.export-btn,.quiet,.sample,.play-top,.view-head,.view-head h2,.panel-heading,.net-status,.legend span,.orbit-hint{display:flex;align-items:center}.guide-btn,.export-btn,.quiet{gap:8px;font-size:14px;font-weight:560}.guide-btn{color:#ebeaf0;padding:10px 4px}.guide-btn .icon{width:17px}.export-box{position:relative}.export-btn{border-radius:7px;background:var(--lilac);color:#28213b;padding:11px 14px}.export-btn .icon{width:16px;height:16px}.export-btn .icon:last-child{width:14px}.export-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:20;width:205px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:5px;box-shadow:0 10px 30px #18132928}.export-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 9px;font-size:14px;border-radius:5px}.export-menu button:hover{background:#f2effa}.export-menu small{font:12px var(--mono);color:var(--quiet)}
+main{max-width:1680px;margin:auto;padding:36px clamp(20px,3.2vw,58px) 30px}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,3.25vw,50px);letter-spacing:-.052em;font-weight:640;line-height:1.15}.intro p{color:#60636b;margin-top:8px;font-size:16px;line-height:1.5}.quiet{font-size:13px;color:#575964;white-space:nowrap;border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:#fbfbfa}.quiet .icon{width:15px;height:15px}.workspace{display:grid;grid-template-columns:clamp(213px,19vw,265px) minmax(0,1fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;box-shadow:0 2px 4px #24253705}.panel-heading,.view-head{height:56px;padding:0 17px;gap:9px;border-bottom:1px solid var(--line)}h2{font-size:16px;letter-spacing:-.025em;font-weight:650}.panel-heading .icon,.view-head h2 .icon{color:#655491}.settings-body{padding:19px 16px 16px}label,.label{font-size:14px;line-height:1.35;font-weight:590;display:block}label+select,.label+.segment{margin-top:8px}select{display:block;width:100%;height:39px;border:1px solid #cdced5;background-color:#fff;border-radius:6px;font-size:14px;padding:0 30px 0 11px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%235a5963' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right 9px center;background-repeat:no-repeat;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e4e2e9;border-radius:7px;background:#f8f7fa;margin-top:12px;padding:9px 0}.stats div{text-align:center;border-right:1px solid #dedde4}.stats div:last-child{border:0}.stats strong{font-family:var(--mono);font-size:16px;font-weight:600}.stats span{display:block;color:#686772;font-size:12px;margin-top:2px}.rule{height:1px;background:#e7e6ea;margin:19px 0}.setting-block{margin-top:16px}.segment{display:flex;border:1px solid #d4d1db;border-radius:7px;padding:3px;background:#f4f3f6;gap:2px}.segment button{flex:1;font-size:13px;line-height:28px;color:#63616b;font-weight:560;border:1px solid transparent;border-radius:4px}.segment button[aria-pressed=true]{color:#54428c;border-color:#c9c1df;background:#ede8fb}.tog-row{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:13px}.tog-row label{font-weight:500;cursor:pointer}.toggle{appearance:none;width:31px;height:18px;border-radius:18px;background:#aaaab3;position:relative;cursor:pointer;flex:none;margin:0}.toggle:after{content:"";position:absolute;width:12px;height:12px;top:3px;left:3px;background:white;border-radius:50%;transition:transform .12s}.toggle:checked{background:#7162a8}.toggle:checked:after{transform:translateX(13px)}.sample{justify-content:center;gap:7px;width:100%;margin-top:18px;padding:10px 3px;border:1px solid var(--line);background:#faf9fc;border-radius:6px;font-size:13px;font-weight:560;color:#514a64}.sample .icon{width:16px;height:16px}.range-label{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0}.range-label output{font:12px var(--mono);color:#62508f}input[type=range]{width:100%;cursor:pointer;accent-color:#7760b6;margin:0}.range-label+input{height:22px}
+.lab{min-width:0}.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.view{overflow:hidden}.view-head{justify-content:space-between;padding-right:12px}.view-head h2{gap:9px}.view-tool,.start{display:grid;place-items:center;border:1px solid #dedde2;border-radius:6px;width:30px;height:30px;background:#fff;color:#63626b}.view-tool .icon,.start .icon{width:16px;height:16px}.stage{position:relative;height:clamp(325px,28vw,455px);isolation:isolate;overflow:hidden}.solid-stage{background:radial-gradient(ellipse at 45% 30%,#383544 0%,#282732 54%,#202129 100%)}.solid-stage:before{content:"";position:absolute;inset:45% -90% -90%;transform:perspective(200px) rotateX(55deg) rotateZ(-15deg);transform-origin:50% 50%;background-image:linear-gradient(#a997db23 1px,transparent 1px),linear-gradient(90deg,#a997db23 1px,transparent 1px);background-size:29px 29px;pointer-events:none;mask-image:linear-gradient(transparent,#000 30%)}#scene{width:100%;height:100%;display:block;position:relative;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#scene:focus-visible{outline-offset:-3px}.stage-tag{position:absolute;z-index:1;top:16px;left:16px;letter-spacing:.09em;font:600 10px var(--mono);color:#777282;pointer-events:none}.stage-tag span{color:#a69fae;margin:0 3px}.stage-tag.dark{color:#c0b9ce}.stage-tag.dark span{color:#847e90}.orbit-hint{position:absolute;right:13px;bottom:14px;gap:6px;color:#d2ccdf;font-size:12px;pointer-events:none}.orbit-hint .icon{width:15px;height:15px}.triad{position:absolute;left:9px;bottom:8px;width:56px;height:53px;pointer-events:none}.triad svg{width:100%;height:100%}.net-stage{background-color:#fcfcfe;background-image:radial-gradient(#d8d6e1 .85px,transparent .95px);background-size:15px 15px}.net-stage>svg{width:100%;height:100%;display:block}.view-foot{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 14px;border-top:1px solid var(--line)}.view-meta{font:12px var(--mono);color:#62626d}.net-status{gap:6px;color:#33715b;font-size:13px;font-weight:580}.net-status .icon{width:16px;height:16px}.net-status.warn{color:#9c5713}.playback{margin-top:16px;padding:15px 18px 18px}.play-top{justify-content:space-between;gap:8px}.play-top select{width:auto;height:32px;font-size:13px;background-color:#faf9fc}.transport{display:flex;gap:11px;align-items:center;margin-top:16px}.play,.start{width:36px;height:36px;border-radius:7px;flex:none}.play{background:#6c59a2;color:#fff;display:grid;place-items:center}.play .icon{width:19px;height:19px}.scrub{position:relative;flex:1;min-width:0;margin:0 4px;height:35px;display:flex;align-items:flex-start;padding-top:4px}.scrub input{width:100%;height:16px;appearance:none;background:transparent;--fill:0%}.scrub input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(to right,#8a75bf var(--fill),#e1dee8 var(--fill))}.scrub input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-4px;background:#7360a8;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #7360a8}.scrub input::-moz-range-track{height:5px;background:#e1dee8;border-radius:6px}.scrub input::-moz-range-progress{height:5px;background:#8a75bf}.scrub input::-moz-range-thumb{background:#7360a8;border:2px solid white;width:11px;height:11px;border-radius:50%}.endpoints{position:absolute;bottom:-2px;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none;font-size:12px;color:#74717c}.transport output{font:600 15px var(--mono);text-align:right;color:#594b78;min-width:42px}.legend{display:flex;gap:23px;align-items:center;justify-content:flex-end;padding:15px 2px 0}.legend span{gap:7px;font-size:12px;color:#6b6874}.legend i{display:inline-block;width:22px;height:0}.legend .cut-line{border-top:2px solid #51495f}.legend .hinge-line{border-top:2px dashed #907bb7}.legend .overlap-chip{height:12px;width:15px;border:1px solid #b67e41;border-radius:2px;background:repeating-linear-gradient(130deg,#f5debc 0 3px,#b88045 3px 4px)}
+dialog{border:1px solid var(--line);border-radius:13px;padding:0;color:var(--ink);width:min(580px,92vw);max-height:87vh;box-shadow:0 16px 70px #15141c44}dialog::backdrop{background:#201d2cb0}.dialog-heading{position:sticky;top:0;background:#fff;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line)}.dialog-heading h2{font-size:20px}.guide-body{padding:4px 22px 19px}.guide-body h3{font-size:17px;margin:19px 0 8px}.guide-body p{font-size:15px;line-height:1.54;color:#56545e;margin:7px 0}.guide-body .source{font-size:13px;margin-top:18px}.guide-body a{color:#64538c}.enlarged-info{padding:13px 18px;border-top:1px solid var(--line);line-height:1.5;font-size:14px}#netDialog{width:min(860px,94vw)}#largeNet{height:min(65vh,650px)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1650px){.stage{height:470px}}@media(max-width:1100px){.workspace{grid-template-columns:207px minmax(0,1fr);gap:12px}.views{gap:12px}.stage{height:325px}.view-foot{padding:0 10px}.view-meta{font-size:11px}.intro{margin-bottom:20px}.settings-body{padding:16px 13px}.mast-in{min-height:63px}}
+@media(max-width:850px){main{padding:24px 16px}.workspace{grid-template-columns:1fr}.settings-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 15px;align-items:center}.settings-body>label[for=solid]{grid-column:1;grid-row:1}.settings-body>#solid{grid-column:1;grid-row:2;margin:0}.settings-body>label[for=algorithm]{grid-column:2;grid-row:1}.settings-body>#algorithm{grid-column:2;grid-row:2;margin:0}.settings-body>#graphGroup{grid-column:3;grid-row:1 / span 2}.settings-body .setting-block,.settings-body .sample,.settings-body .stats,.settings-body .tog-row{margin:0}.settings-body .rule{display:none}.stage{height:330px}.settings-body .stats{order:5}.settings-body .tog-row{order:6}.settings-body .sample{order:7}.settings-body .range-label{margin:0}.panel-heading,.view-head{height:47px}.settings-body .stats{padding:5px 0}.intro .quiet{font-size:12px}.mast-in{padding:0 16px}}
+@media(max-width:600px){.mast-actions{gap:10px}.mast-in{min-height:60px;gap:10px}.brand{font-size:22px;gap:5px}.brand-mark .icon{width:31px;height:31px}.mast-divider,.mast-desc,.guide-btn span{display:none}.guide-btn{padding:8px}.export-btn{padding:9px 10px;font-size:13px}.guide-btn:after{content:"";display:none}.intro{align-items:flex-start}.intro h1{font-size:34px}.intro p{font-size:14px;max-width:29em}.quiet{font-size:0!important;padding:8px;gap:0}.quiet .icon{width:17px;height:17px}.settings-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.settings-body>#graphGroup{grid-column:auto;grid-row:auto}.settings-body .stats{display:none}.settings-body .sample{grid-column:1/-1}.views{grid-template-columns:1fr}.stage{height:310px}.legend{justify-content:center;gap:15px}.playback{padding:14px}.play-top h2{font-size:15px}.play-top select{max-width:50%;font-size:12px}.transport{gap:7px}.view-foot{min-height:37px}.view-meta{font-size:12px}.lab{display:flex;flex-direction:column}.views{display:contents}.playback{order:1;margin:12px 0}.views>.view:nth-child(2){order:2}.legend{order:3}.workspace{gap:14px}.settings{margin-bottom:2px}}
+#net{padding:30px 12px 20px}#largeNet>svg{padding:16px}
+
+.view-actions{display:flex;align-items:center;gap:7px}.view-actions select{width:auto;height:30px;font-size:12px;color:#595361;background-color:#fbfafc;padding-left:8px;padding-right:25px;background-position:right 5px center}
+@media(min-width:851px) and (max-width:1080px){.view-actions{gap:4px}.view-actions select{max-width:95px}.view-head{padding-left:10px;padding-right:8px}.view-head h2{gap:5px}}
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-mark" viewBox="0 0 36 36"><path d="M3 22 11 7l9 8 8-6 5 15-13 7z M3 22l17-7v16M11 7l9 24M20 15l13 9M28 9l-8 22"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5c3-.9 6-.5 9 1.7 3-2.2 6-2.6 9-1.7v14c-3-.9-6-.5-9 1.7-3-2.2-6-2.6-9-1.7zM12 6v14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 10A8 8 0 1 1 6 17M4 4v6h6"/></symbol>
+<symbol id="i-controls" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+<symbol id="i-solid" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="m12 3 5 7-5 7-5-7zM2 17l5-7 5 7H2zm10 0 5-7 5 7H12zm0 0 5 5 5-5"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-rewind" viewBox="0 0 24 24"><path d="M5 5v14m13-13L7 12l11 6z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 9v4m0 3h.01"/></symbol>
+<symbol id="i-sample" viewBox="0 0 24 24"><path d="m8 3 9 13H1zM15 7l8 13H7z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="6.5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</defs></svg>
+<!-- Short inline icons below are expanded when packaging the single page. -->
+<header class="mast"><div class="mast-in"><div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>Fold Atlas</div><span class="mast-divider"></span><span class="mast-desc">Geometry workbench</span><div class="mast-actions"><button id="guideBtn" class="guide-btn" aria-label="Open field guide"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Field guide</span></button><div class="export-box"><button class="export-btn" id="exportBtn" aria-expanded="false" aria-controls="exportMenu"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Export net <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div id="exportMenu" class="export-menu" hidden><button id="exportSvg">Download SVG <small>Vector</small></button><button id="exportPng">Download PNG <small>2400 px</small></button></div></div></div></div></header>
+<main>
+<div class="intro"><div><h1>Unfolding studio</h1><p>Explore how cuts and hinges turn a polyhedron into a flat net.</p></div><button id="reset" class="quiet"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> Reset workspace</button></div>
+<div class="workspace">
+<aside class="settings panel" aria-label="Construction settings"><div class="panel-heading"><svg class="icon" aria-hidden="true"><use href="#i-controls"/></svg><h2>Construction</h2></div>
+<div class="settings-body">
+<label for="solid">Polyhedron</label><select id="solid"></select>
+<div class="stats" aria-label="Polyhedron counts"><div><strong id="facesCount"></strong><span>Faces</span></div><div><strong id="edgesCount"></strong><span>Edges</span></div><div><strong id="verticesCount"></strong><span>Vertices</span></div></div>
+<div class="rule"></div>
+<label for="algorithm">Tree algorithm</label><select id="algorithm"><option value="bfs">Breadth-first search</option><option value="dfs">Depth-first search</option><option value="steepest">Steepest edge</option></select>
+<div id="graphGroup" class="setting-block"><span class="label" id="treeLabel">Tree to generate</span><div class="segment" role="group" aria-labelledby="treeLabel"><button id="keep" aria-pressed="true">Keep-tree</button><button id="cut" aria-pressed="false">Cut-tree</button></div></div>
+<div id="directionGroup" class="setting-block" hidden><div class="range-label"><label for="az">Azimuth</label><output id="azOut" for="az"></output></div><input id="az" type="range" min="-180" max="180" value="37" step="1"><div class="range-label"><label for="el">Elevation</label><output id="elOut" for="el"></output></div><input id="el" type="range" min="-90" max="90" value="27" step="1"></div>
+<div id="rootGroup" class="setting-block"><label for="root" id="rootLabel">Starting face</label><select id="root"></select></div>
+<div id="baseGroup" class="setting-block" hidden><label for="base">Fixed face</label><select id="base"></select></div>
+<div class="rule"></div>
+<div class="tog-row"><label for="highlight">Highlight overlaps</label><input id="highlight" class="toggle" type="checkbox" checked></div><div class="tog-row"><label for="labels">Net face labels</label><input id="labels" class="toggle" type="checkbox" checked></div>
+<button class="sample" id="example"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg> Load overlap example</button>
+</div></aside>
+<div class="lab">
+<div class="views">
+<section class="view panel"><div class="view-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-solid"/></svg> Solid view</h2><div class="view-actions"><select id="overlay" aria-label="3D tree overlay" title="3D tree overlay"><option value="seams">Surface edges</option><option value="cut">Cut-tree</option><option value="keep">Keep-tree</option></select><button class="view-tool" id="fit" aria-label="Reset 3D camera" title="Reset 3D camera"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button></div></div>
+<div class="stage solid-stage"><canvas id="scene" tabindex="0" aria-label="3D unfolding. Drag or use arrow keys to rotate. Scroll or use plus and minus to zoom."></canvas><div class="stage-tag dark">3D <span>/</span> ORTHOGRAPHIC</div><div class="triad" aria-hidden="true"><svg id="triad" viewBox="0 0 64 60"></svg></div><div class="orbit-hint"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg> Drag to orbit</div></div>
+<div class="view-foot"><span class="view-meta" id="solidMeta"></span><span class="view-meta" id="solidState"></span></div></section>
+<section class="view panel"><div class="view-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-net"/></svg> Planar net</h2><button class="view-tool" id="expandNet" aria-label="Enlarge planar net" title="Enlarge planar net"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+<div class="stage net-stage"><div class="stage-tag">2D <span>/</span> UNFOLDED</div><svg id="net" role="img" aria-label="Fully unfolded planar net"></svg></div>
+<div class="view-foot"><span class="net-status" id="netStatus" aria-live="polite"></span><span class="view-meta" id="pairCount"></span></div></section>
+</div>
+<section class="playback panel"><div class="play-top"><h2>Unfolding playback</h2><select id="animation" aria-label="Animation style"><option value="all">All hinges together</option><option value="sequence">One hinge at a time</option></select></div><div class="transport"><button class="play" id="play" aria-label="Play unfolding" title="Play or pause"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button><button class="start" id="rewind" title="Rewind" aria-label="Rewind to folded solid"><svg class="icon" aria-hidden="true"><use href="#i-rewind"/></svg></button><div class="scrub"><input type="range" id="progress" min="0" max="1000" step="1" value="0" aria-label="Unfolding progress"><div class="endpoints"><span>Folded</span><span>Unfolded</span></div></div><output id="percent" for="progress">0%</output></div></section>
+<div class="legend" aria-label="Net legend"><span><i class="cut-line"></i>Cut edge</span><span><i class="hinge-line"></i>Hinge</span><span><i class="overlap-chip"></i>Overlap</span></div>
+</div></div></main>
+<dialog id="guide"><div class="dialog-heading"><h2>Field guide</h2><button class="view-tool close-dialog" aria-label="Close field guide"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="guide-body">
+<h3>Build a tree</h3><p>Breadth-first search visits neighbors in layers. Depth-first search follows one branch before backtracking. Neighbors are visited in numeric order, so the same starting point reproduces the same tree.</p><p>A <b>keep-tree</b> connects faces across hinges. A <b>cut-tree</b> connects vertices along edges that open. The remaining edges give the complementary tree on the other graph. The fixed face anchors the unfolding.</p>
+<h3>Choose a steepest-edge direction</h3><p>Azimuth and elevation set “up” in the original model coordinates. At each vertex except the highest, the most upward-aligned unit edge becomes a cut. Exact ties use a consistent infinitesimal tilt. Rotating the camera leaves the direction fixed.</p>
+<h3>Read the two views</h3><p>In the solid view, choose <b>Cut-tree</b> to trace the cut edges in gold or <b>Keep-tree</b> to see the face centers linked across hinges in teal. The solid view follows playback. The planar view always shows the final net. Dashed lines are hinges. Amber faces share interior area with another face, and hatching marks their intersection. Touching at an edge or vertex does not count.</p>
+<p>All hinges can open simultaneously or one at a time from the fixed face outward. Drag to orbit, scroll or pinch to zoom, or focus the solid and use the arrow keys and + / −. Use the corner button to reset the camera.</p><p>PNG and SVG exports use the current face labels and overlap settings.</p>
+<p class="source">Steepest-edge reference · <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/Local-Overlaps-in-Special-Unfoldings-of-Convex-Polyhedra-1.pdf" target="_blank" rel="noopener">Local Overlaps in Special Unfoldings of Convex Polyhedra</a></p></div></dialog>
+<dialog id="netDialog"><div class="dialog-heading"><h2>Planar net</h2><button class="view-tool close-dialog" aria-label="Close enlarged net"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="largeNet" class="net-stage"></div><div id="overlapList" class="enlarged-info"></div></dialog>
+<div role="status" id="notice" class="sr-only"></div>
+<script>
+const MODELS = {"tetra":{"name":"Tetrahedron","family":"Platonic solid","vertices":[[-0.57735026919,-0.57735026919,0.57735026919],[-0.57735026919,0.57735026919,-0.57735026919],[0.57735026919,-0.57735026919,-0.57735026919],[0.57735026919,0.57735026919,0.57735026919]],"faces":[[0,1,2],[0,2,3],[0,3,1],[1,3,2]]},"cube":{"name":"Cube","family":"Platonic solid","vertices":[[-0.57735026919,-0.57735026919,-0.57735026919],[-0.57735026919,-0.57735026919,0.57735026919],[-0.57735026919,0.57735026919,-0.57735026919],[-0.57735026919,0.57735026919,0.57735026919],[0.57735026919,-0.57735026919,-0.57735026919],[0.57735026919,-0.57735026919,0.57735026919],[0.57735026919,0.57735026919,-0.57735026919],[0.57735026919,0.57735026919,0.57735026919]],"faces":[[0,1,3,2],[0,2,6,4],[0,4,5,1],[1,5,7,3],[2,3,7,6],[4,6,7,5]]},"octa":{"name":"Octahedron","family":"Platonic solid","vertices":[[-1.0,0.0,0.0],[1.0,0.0,0.0],[0.0,-1.0,0.0],[0.0,1.0,0.0],[0.0,0.0,-1.0],[0.0,0.0,1.0]],"faces":[[0,2,5],[0,3,4],[0,4,2],[0,5,3],[1,2,4],[1,3,5],[1,4,3],[1,5,2]]},"dodeca":{"name":"Dodecahedron","family":"Platonic solid","vertices":[[-0.57735026919,-0.57735026919,-0.57735026919],[-0.57735026919,-0.57735026919,0.57735026919],[-0.57735026919,0.57735026919,-0.57735026919],[-0.57735026919,0.57735026919,0.57735026919],[0.57735026919,-0.57735026919,-0.57735026919],[0.57735026919,-0.57735026919,0.57735026919],[0.57735026919,0.57735026919,-0.57735026919],[0.57735026919,0.57735026919,0.57735026919],[0.0,-0.356822089773,-0.934172358963],[0.0,-0.356822089773,0.934172358963],[0.0,0.356822089773,-0.934172358963],[0.0,0.356822089773,0.934172358963],[-0.934172358963,0.0,-0.356822089773],[0.934172358963,0.0,-0.356822089773],[-0.934172358963,0.0,0.356822089773],[0.934172358963,0.0,0.356822089773],[-0.356822089773,-0.934172358963,0.0],[-0.356822089773,0.934172358963,0.0],[0.356822089773,-0.934172358963,0.0],[0.356822089773,0.934172358963,0.0]],"faces":[[0,8,4,18,16],[0,12,2,10,8],[0,16,1,14,12],[1,9,11,3,14],[1,16,18,5,9],[2,12,14,3,17],[2,17,19,6,10],[3,11,7,19,17],[4,8,10,6,13],[4,13,15,5,18],[5,15,7,11,9],[6,19,7,15,13]]},"icosa":{"name":"Icosahedron","family":"Platonic solid","vertices":[[0.0,-0.525731112119,-0.850650808352],[0.0,-0.525731112119,0.850650808352],[0.0,0.525731112119,-0.850650808352],[0.0,0.525731112119,0.850650808352],[-0.850650808352,0.0,-0.525731112119],[0.850650808352,0.0,-0.525731112119],[-0.850650808352,0.0,0.525731112119],[0.850650808352,0.0,0.525731112119],[-0.525731112119,-0.850650808352,0.0],[-0.525731112119,0.850650808352,0.0],[0.525731112119,-0.850650808352,0.0],[0.525731112119,0.850650808352,0.0]],"faces":[[0,2,5],[0,4,2],[0,5,10],[0,8,4],[0,10,8],[1,3,6],[1,6,8],[1,7,3],[1,8,10],[1,10,7],[2,4,9],[2,9,11],[2,11,5],[3,7,11],[3,9,6],[3,11,9],[4,6,9],[4,8,6],[5,7,10],[5,11,7]]},"prism":{"name":"Triangular prism","family":"Prism","vertices":[[0.780868809443,-0.0,-0.624695047554],[0.780868809443,-0.0,0.624695047554],[-0.390434404722,0.676252226001,-0.624695047554],[-0.390434404722,0.676252226001,0.624695047554],[-0.390434404722,-0.676252226001,-0.624695047554],[-0.390434404722,-0.676252226001,0.624695047554]],"faces":[[0,1,5,4],[0,2,3,1],[0,4,2],[1,3,5],[2,4,5,3]]},"irregular":{"name":"Irregular hull","family":"Convex polyhedron","vertices":[[-0.602145606014,-0.310130644176,-0.278573451091],[0.166432220487,0.746623718043,0.20390630499],[-0.355191566147,0.68789309873,-0.041993532954],[0.053280519855,-0.396040880369,0.52050435054],[-0.666815949634,0.573642866329,0.016635822778],[-0.942890646375,0.151522335913,-0.116854658616],[0.426965601604,-0.031895410357,-0.390299200368],[-0.485628955743,-0.080634833796,0.510064618024],[-0.08851457952,-0.818451364954,0.147425811372],[0.26207267737,-0.006560921937,-0.40702385518],[0.396662069959,0.271108842306,-0.356756983238],[0.610420024027,-0.675420314291,-0.105540705183],[0.789885610194,0.593477455798,0.143170502953],[0.883742363363,-0.219523585943,0.413290249596],[-0.448273783427,-0.485610361294,-0.257955273622]],"faces":[[0,5,9],[0,8,5],[0,9,14],[0,14,8],[1,2,4],[1,4,7],[1,7,13],[1,12,2],[1,13,12],[2,5,4],[2,10,5],[2,12,10],[3,7,8],[3,8,13],[3,13,7],[4,5,7],[5,8,7],[5,10,9],[6,9,10],[6,10,12],[6,11,14],[6,12,11],[6,14,9],[8,11,13],[8,14,11],[11,12,13]]}};
+
+// All hinge transforms operate on the original solid, then compose down the keep-tree.
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const mul=(a,s)=>a.map(v=>v*s);
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=v=>Math.hypot(...v);
+const unit=v=>mul(v,1/norm(v));
+const mean=pts=>mul(pts.reduce(add),1/pts.length);
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const edgeKey=(a,b)=>a<b?a+','+b:b+','+a;
+const identity=[0,0,0,1];
+function axisAngle(axis,angle){return [...mul(axis,Math.sin(angle/2)),Math.cos(angle/2)];}
+function product(a,b){
+  const v=add(add(mul(a.slice(0,3),b[3]),mul(b.slice(0,3),a[3])),cross(a,b));
+  return [...v,a[3]*b[3]-dot(a.slice(0,3),b)];
+}
+function rotate(q,p){
+  const t=mul(cross(q,p),2);
+  return add(p,add(mul(t,q[3]),cross(q,t)));
+}
+function buildMesh(model){
+  const {vertices,faces}=model, edges=[], lookup=new Map();
+  const normals=faces.map(f=>unit(cross(sub(vertices[f[1]],vertices[f[0]]),sub(vertices[f[2]],vertices[f[0]]))));
+  const faceEdges=faces.map((face,fi)=>face.map((a,j)=>{
+    const b=face[(j+1)%face.length], key=edgeKey(a,b);
+    if(!lookup.has(key)){lookup.set(key,edges.length);edges.push({a:Math.min(a,b),b:Math.max(a,b),faces:[]});}
+    const id=lookup.get(key);edges[id].faces.push(fi);return id;
+  }));
+  const primal=vertices.map(()=>[]),dual=faces.map(()=>[]);
+  edges.forEach(({a,b,faces:[f,g]},id)=>{
+    primal[a].push({to:b,id});primal[b].push({to:a,id});
+    dual[f].push({to:g,id});dual[g].push({to:f,id});
+  });
+  for(const row of [...primal,...dual])row.sort((a,b)=>a.to-b.to);
+  return {...model,normals,edges,faceEdges,primal,dual};
+}
+function traversal(graph,root,method){
+  const seen=new Set([root]), chosen=new Set();
+  if(method==='dfs'){
+    function visit(v){for(const {to,id} of graph[v])if(!seen.has(to)){seen.add(to);chosen.add(id);visit(to);}}
+    visit(root);
+  }else{
+    const queue=[root];
+    for(let i=0;i<queue.length;i++)for(const {to,id} of graph[queue[i]])if(!seen.has(to)){seen.add(to);chosen.add(id);queue.push(to);}
+  }
+  return chosen;
+}
+function direction(az,el){
+  const a=az*Math.PI/180,e=el*Math.PI/180;
+  return [Math.cos(a)*Math.cos(e),Math.sin(a)*Math.cos(e),Math.sin(e)];
+}
+function steepestCuts(mesh,up){
+  // Resolve equal heights or slopes as an infinitesimal tilt in two independent directions.
+  const side=unit(cross(up,Math.abs(up[0])<.8?[1,0,0]:[0,1,0])),other=cross(up,side);
+  const rank=v=>[dot(v,up),dot(v,side),dot(v,other)];
+  function compare(a,b){for(let k=0;k<3;k++){const d=a[k]-b[k];if(Math.abs(d)>1e-10)return d;}return 0;}
+  const heights=mesh.vertices.map(rank);
+  let top=0;
+  heights.forEach((h,i)=>{if(compare(h,heights[top])>0)top=i;});
+  const cuts=new Set();
+  mesh.primal.forEach((neighbors,v)=>{
+    if(v===top)return;
+    let best=null,score;
+    for(const e of neighbors){
+      if(compare(heights[e.to],heights[v])<=0)continue;
+      const s=rank(unit(sub(mesh.vertices[e.to],mesh.vertices[v])));
+      if(best===null||compare(s,score)>0){best=e;score=s;}
+    }
+    if(!best)throw Error('No ascending edge on the convex solid.');
+    cuts.add(best.id);
+  });
+  return cuts;
+}
+function makeTree(mesh,method,space,start,base,az,el){
+  const ids=mesh.edges.map((_,i)=>i);
+  let hinges;
+  if(method==='steepest'||space==='cut'){
+    const cuts=method==='steepest'?steepestCuts(mesh,direction(az,el)):traversal(mesh.primal,start,method);
+    hinges=new Set(ids.filter(i=>!cuts.has(i)));
+  }else{hinges=traversal(mesh.dual,start,method);base=start;}
+  const order=[base],seen=new Set(order), links=new Array(mesh.faces.length);
+  for(let k=0;k<order.length;k++){
+    const parent=order[k];
+    for(const {to:child,id} of mesh.dual[parent]){
+      if(seen.has(child)||!hinges.has(id))continue;
+      seen.add(child);order.push(child);
+      const edge=mesh.edges[id],a=mesh.vertices[edge.a],axis=unit(sub(mesh.vertices[edge.b],a));
+      const n=mesh.normals[child], target=mesh.normals[parent];
+      links[child]={parent,a,axis,angle:Math.atan2(dot(axis,cross(n,target)),dot(n,target))};
+    }
+  }
+  if(hinges.size!==mesh.faces.length-1||seen.size!==mesh.faces.length)throw Error('Invalid hinge tree.');
+  const f=mesh.faces[base],origin=mesh.vertices[f[0]],x=unit(sub(mesh.vertices[f[1]],origin)),z=mul(mesh.normals[base],-1),y=cross(z,x);
+  return {hinges,order,links,origin,frame:[x,y,z]};
+}
+function pose(mesh,tree,progress,sequence=false){
+  const {order,links,origin,frame}=tree, qs=[],ts=[];
+  qs[order[0]]=identity;ts[order[0]]=[0,0,0];
+  for(let j=1;j<order.length;j++){
+    const f=order[j],{parent,a,axis,angle}=links[f];
+    const fraction=sequence?clamp(progress*(order.length-1)-(j-1),0,1):progress;
+    const local=axisAngle(axis,angle*fraction);
+    qs[f]=product(qs[parent],local);
+    ts[f]=add(ts[parent],rotate(qs[parent],sub(a,rotate(local,a))));
+  }
+  return mesh.faces.map((face,i)=>face.map(vi=>{
+    const point=sub(add(rotate(qs[i],mesh.vertices[vi]),ts[i]),origin);
+    return frame.map(axis=>dot(point,axis));
+  }));
+}
+function signedArea(poly){
+  let sum=0;
+  for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];sum+=a[0]*b[1]-a[1]*b[0];}
+  return sum/2;
+}
+const sideOf=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+function intersectConvex(subject,clip){
+  let out=subject;const orientation=Math.sign(signedArea(clip));
+  for(let j=0;j<clip.length&&out.length;j++){
+    const a=clip[j],b=clip[(j+1)%clip.length],input=out;out=[];
+    let prev=input[input.length-1],d0=orientation*sideOf(a,b,prev);
+    for(const curr of input){
+      const d1=orientation*sideOf(a,b,curr);
+      if((d0>=0)!==(d1>=0)){
+        const t=d0/(d0-d1);
+        out.push([prev[0]+t*(curr[0]-prev[0]),prev[1]+t*(curr[1]-prev[1])]);
+      }
+      if(d1>=0)out.push(curr);
+      prev=curr;d0=d1;
+    }
+  }
+  return out;
+}
+function getNet(mesh,tree){
+  const polys=pose(mesh,tree,1).map(f=>f.map(([x,y])=>[x,y]));
+  const overlaps=[],affected=new Set();
+  for(let i=0;i<polys.length;i++)for(let j=i+1;j<polys.length;j++){
+    const region=intersectConvex(polys[i],polys[j]);
+    if(Math.abs(signedArea(region))>1e-9){overlaps.push({i,j,region});affected.add(i);affected.add(j);}
+  }
+  return {polys,overlaps,affected};
+}
+
+function makeGL(canvas){
+  const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
+  if(!gl)return null;
+  function compile(type,source){
+    const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog=gl.createProgram();
+  gl.attachShader(prog,compile(gl.VERTEX_SHADER,'attribute vec3 position; attribute vec3 tint; varying lowp vec3 col; void main(){gl_Position=vec4(position,1.0);col=tint;}'));
+  gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,'precision mediump float; varying lowp vec3 col; void main(){gl_FragColor=vec4(col,1.0);}'));
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  for(const [name,offset] of [['position',0],['tint',12]]){
+    const a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,offset);
+  }
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+  return {draw(faces,segments,w,h){
+    const data=[];
+    function vertex(p,c){data.push(p[0]*2/w-1,1-p[1]*2/h,-p[2],...c);}
+    for(const {pts,color} of faces)for(let i=1;i+1<pts.length;i++)for(const p of [pts[0],pts[i],pts[i+1]])vertex(p,color);
+    for(const {a,b,color,width} of segments){
+      const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<.01)continue;
+      const x=-dy/len*width/2,y=dx/len*width/2,bias=.001;
+      const a0=[a[0]+x,a[1]+y,a[2]+bias],a1=[a[0]-x,a[1]-y,a[2]+bias];
+      const b0=[b[0]+x,b[1]+y,b[2]+bias],b1=[b[0]-x,b[1]-y,b[2]+bias];
+      for(const p of [a0,a1,b0,b0,a1,b1])vertex(p,color);
+    }
+    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,data.length/6);
+  }};
+}
+const cssColor=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
+function makeCanvasRenderer(canvas){
+  const ctx=canvas.getContext('2d');
+  return {draw(faces,segments,w,h){
+    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);
+    const byFace=faces.map(()=>[]);segments.forEach(s=>byFace[s.face].push(s));
+    for(const f of [...faces].sort((a,b)=>a.depth-b.depth)){
+      ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=cssColor(f.color);ctx.fill();
+      for(const {a,b,color,width} of byFace[f.id]){ctx.strokeStyle=cssColor(color);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+    }
+  }};
+}
+const light=unit([-.52,.7,.57]);
+function renderSolid(){
+  if(!renderer)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
+  const poses=pose(mesh,tree,state.progress,state.animation==='sequence');
+  // Unfold toward a face-on view, while preserving the user's independent trackball rotation.
+  const initial=product(axisAngle([0,0,1],-.22*(1-state.progress)),axisAngle([1,0,0],-.72*(1-state.progress)));
+  const cam=product(viewRotation,initial);
+  const transformed=poses.map(f=>f.map(p=>rotate(cam,p)));
+  const all=transformed.flat(),bounds=[0,1,2].map(k=>[Math.min(...all.map(p=>p[k])),Math.max(...all.map(p=>p[k]))]);
+  const center=bounds.map(([a,b])=>(a+b)/2);
+  const scale=Math.min((w-34)*.84/(bounds[0][1]-bounds[0][0]||1),(h-65)*.88/(bounds[1][1]-bounds[1][0]||1))*zoom;
+  function project(p){return [w/2+(p[0]-center[0])*scale,h/2-(p[1]-center[1])*scale,(p[2]-center[2])/(Math.max(1,bounds[2][1]-bounds[2][0])+1)];}
+  const faces=[],segments=[],closed=state.progress<1e-9;
+  transformed.forEach((f,id)=>{
+    const n=unit(cross(sub(f[1],f[0]),sub(f[2],f[0]))),front=n[2]>=0?n:mul(n,-1);
+    const lum=clamp(.45+.48*dot(front,light)+.05*Math.sin(2.1*id),0,1);
+    const color=[.39+.47*lum,.32+.46*lum,.62+.34*lum];
+    const pts=f.map(project);faces.push({id,pts,color,depth:mean(pts)[2]});
+    pts.forEach((a,k)=>{
+      const b=pts[(k+1)%pts.length],hinge=tree.hinges.has(mesh.faceEdges[id][k]);
+      const showCut=state.overlay==='cut'&&!hinge;
+      const color=showCut?[1,.79,.43]:closed?[.85,.81,.97]:hinge?[.80,.74,.94]:[.94,.89,.99];
+      const width=showCut?2.8:closed?1.2:hinge?1.1:1.5;
+      if(state.overlay==='keep'&&hinge){
+        const midpoint=mul(add(a,b),.5),center=mean(pts);
+        segments.push({a:center,b:midpoint,color:[.20,.85,.76],width:2.7,face:id});
+      }
+      const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      // Solid topology is clearest as continuous seams in the closed model.
+      if(closed||!hinge){segments.push({a,b,color,width,face:id});return;}
+      const forward=mesh.faces[id][k]<mesh.faces[id][(k+1)%pts.length];
+      const start=forward?a:b,end=forward?b:a,delta=sub(end,start);
+      const divisions=Math.max(1,Math.round(len/7));
+      for(let t=0;t<divisions;t++){
+        segments.push({a:add(start,mul(delta,t/divisions)),b:add(start,mul(delta,(t+.54)/divisions)),color,width,face:id});
+      }
+    });
+  });
+  renderer.draw(faces,segments,w,h);
+  const axisNames=['X','Y','Z'],axisColors=['#e4a5a8','#a9d1bc','#b6aff5'];
+  const axes=axisNames.map((s,i)=>({s,c:axisColors[i],p:rotate(cam,tree.frame.map(row=>row[i]))})).sort((a,b)=>a.p[2]-b.p[2]);
+  document.getElementById('triad').innerHTML=axes.map(({s,c,p})=>'<g stroke="'+c+'"><line x1="28" y1="34" x2="'+(28+17*p[0])+'" y2="'+(34-17*p[1])+'" stroke-width="1.4"/><text x="'+(28+24*p[0])+'" y="'+(37-24*p[1])+'" stroke="none" fill="'+c+'" font-family="monospace" font-size="9" text-anchor="middle">'+s+'</text></g>').join('')+'<circle cx="28" cy="34" r="2" fill="#d7cfe5"/>';
+}
+const netColors=['#dbd3f2','#c6b7e8','#e5def5','#cec2ee','#d7ccf0'];
+function netDrawing(){
+  const all=net.polys.flat(),bounds=[0,1].map(k=>[Math.min(...all.map(p=>p[k])),Math.max(...all.map(p=>p[k]))]);
+  const span=bounds.map(([a,b])=>b-a),scale=900/Math.max(...span),pad=32;
+  const width=span[0]*scale+2*pad,height=span[1]*scale+2*pad;
+  function map(p){return [(p[0]-bounds[0][0])*scale+pad,(bounds[1][1]-p[1])*scale+pad];}
+  const coords=p=>map(p).map(v=>v.toFixed(3)).join(',');
+  const polygons=net.polys.map((poly,i)=>{
+    const fill=state.highlight&&net.affected.has(i)?'#f4d6ab':netColors[i%netColors.length];
+    return '<polygon points="'+poly.map(coords).join(' ')+'" fill="'+fill+'"><title>Face '+(i+1)+'</title></polygon>';
+  });
+  const hatched=state.highlight?net.overlaps.map(o=>'<polygon points="'+o.region.map(coords).join(' ')+'" fill="url(#netHatch)" stroke="#aa672f" stroke-width="1.5"/>'):[];
+  const lines=[],labels=[],drawn=new Set();
+  net.polys.forEach((poly,i)=>{
+    poly.forEach((a,k)=>{
+      const edge=mesh.faceEdges[i][k],hinge=tree.hinges.has(edge);
+      if(hinge&&drawn.has(edge))return;
+      drawn.add(edge);const b=poly[(k+1)%poly.length];
+      lines.push('<path d="M'+coords(a)+' L'+coords(b)+'" stroke="'+(hinge?'#7d699f':'#51485f')+'" stroke-width="'+(hinge?'2.1':'2.9')+'" '+(hinge?'stroke-dasharray="8 6"':'')+'/>');
+    });
+    if(state.labels){
+      const [x,y]=map(mean(poly));
+      const labelSize=clamp(Math.sqrt(Math.abs(signedArea(poly)))*scale*.24,10,29);
+      labels.push('<text x="'+x.toFixed(3)+'" y="'+y.toFixed(3)+'" font-size="'+labelSize.toFixed(2)+'">F'+(i+1)+'</text>');
+    }
+  });
+  const content='<defs><pattern id="netHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="12" height="12" fill="#efc081"/><path d="M0 0v12" stroke="#a36231" stroke-width="3"/></pattern></defs>'+polygons.join('')+hatched.join('')+'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+lines.join('')+'</g><g text-anchor="middle" dominant-baseline="central" fill="#514668" font-family="monospace">'+labels.join('')+'</g>';
+  return {width,height,content,viewBox:'0 0 '+width+' '+height};
+}
+function svgDoc(d,white=false){
+  return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+mesh.name+' unfolded net" viewBox="'+d.viewBox+'" width="'+Math.round(d.width)+'" height="'+Math.round(d.height)+'"><title>'+mesh.name+' unfolded net</title>'+(white?'<rect width="100%" height="100%" fill="white"/>':'')+d.content+'</svg>';
+}
+
+const $=id=>document.getElementById(id);
+const defaults={solid:'icosa',method:'bfs',space:'keep',start:0,base:0,az:37,el:27,progress:0,animation:'all',overlay:'seams',highlight:true,labels:true};
+let state={...defaults},mesh,tree,net,drawing,viewRotation=identity.slice(),zoom=1,playing=false,frame=0,stamp=null;
+const canvas=$('scene');
+let renderer=makeGL(canvas)||makeCanvasRenderer(canvas);
+const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const options=(n,word)=>Array.from({length:n},(_,i)=>'<option value="'+i+'">'+word+' '+(i+1)+'</option>').join('');
+$('solid').innerHTML=Object.entries(MODELS).map(([id,m])=>'<option value="'+id+'">'+m.name+'</option>').join('');
+function cameraReset(){viewRotation=identity.slice();zoom=1;renderSolid();}
+function setPlaying(on){
+  playing=on;stamp=null;cancelAnimationFrame(frame);
+  $('play').innerHTML=icon(on?'pause':'play');$('play').setAttribute('aria-label',on?'Pause unfolding':'Play unfolding');
+  if(on)frame=requestAnimationFrame(tick);
+}
+function setProgress(p){
+  state.progress=clamp(p,0,1);const value=Math.round(state.progress*1000),pct=Math.round(value/10)+'%';
+  $('progress').value=value;$('progress').setAttribute('aria-valuetext',pct+' unfolded');
+  $('progress').style.setProperty('--fill',value/10+'%');$('percent').textContent=pct;
+  $('solidState').textContent=value===0?'Folded':value===1000?'Unfolded':pct+' open';
+  renderSolid();
+}
+function tick(t){
+  if(!playing)return;
+  const dt=stamp===null?0:Math.min(t-stamp,100);stamp=t;
+  const duration=state.animation==='sequence'?Math.max(5500,(tree.order.length-1)*440):5200;
+  setProgress(state.progress+dt/duration);
+  if(state.progress>=1)setPlaying(false);else frame=requestAnimationFrame(tick);
+}
+function togglePlay(){if(!playing&&state.progress>=1)setProgress(0);setPlaying(!playing);}
+function updateNet(){
+  drawing=netDrawing();const svg=$('net');
+  svg.setAttribute('viewBox',drawing.viewBox);svg.setAttribute('aria-label',mesh.name+' planar net, '+net.overlaps.length+' overlapping pairs');svg.innerHTML=drawing.content;
+  const n=net.overlaps.length,el=$('netStatus');
+  el.classList.toggle('warn',n>0);el.innerHTML=icon(n?'warn':'check')+(n?(n+' overlapping '+(n===1?'pair':'pairs')):'No overlaps');
+  $('pairCount').textContent=tree.hinges.size+' hinges';
+}
+function rebuild(){
+  setPlaying(false);mesh=buildMesh(MODELS[state.solid]);
+  const steep=state.method==='steepest',cut=state.space==='cut',keep=!steep&&!cut;
+  $('overlay').value=state.overlay;$('solid').value=state.solid;$('algorithm').value=state.method;$('animation').value=state.animation;
+  $('highlight').checked=state.highlight;$('labels').checked=state.labels;
+  $('graphGroup').hidden=steep;$('directionGroup').hidden=!steep;$('rootGroup').hidden=steep;$('baseGroup').hidden=keep;
+  $('cut').setAttribute('aria-pressed',String(cut));$('keep').setAttribute('aria-pressed',String(!cut));
+  $('rootLabel').textContent=cut?'Starting vertex':'Starting face';
+  const max=cut?mesh.vertices.length:mesh.faces.length;state.start=clamp(state.start,0,max-1);state.base=clamp(state.base,0,mesh.faces.length-1);
+  $('root').innerHTML=options(max,cut?'Vertex':'Face');$('root').value=state.start;
+  $('base').innerHTML=options(mesh.faces.length,'Face');$('base').value=state.base;
+  for(const id of ['az','el']){$(id).value=state[id];$(id+'Out').textContent=state[id]+'°';}
+  $('facesCount').textContent=mesh.faces.length;$('edgesCount').textContent=mesh.edges.length;$('verticesCount').textContent=mesh.vertices.length;
+  $('solidMeta').textContent=mesh.name;
+  tree=makeTree(mesh,state.method,state.space,state.start,state.base,state.az,state.el);net=getNet(mesh,tree);
+  updateNet();setProgress(state.progress);
+}
+$('solid').onchange=e=>{state.solid=e.target.value;state.start=state.base=state.progress=0;viewRotation=identity.slice();zoom=1;rebuild();};
+$('algorithm').onchange=e=>{state.method=e.target.value;rebuild();};
+for(const id of ['keep','cut'])$(id).onclick=()=>{if(state.space!==id){state.space=id;state.start=0;rebuild();}};
+$('root').onchange=e=>{state.start=Number(e.target.value);rebuild();};
+$('base').onchange=e=>{state.base=Number(e.target.value);rebuild();};
+for(const id of ['az','el'])$(id).oninput=e=>{state[id]=Number(e.target.value);rebuild();};
+for(const id of ['highlight','labels'])$(id).onchange=e=>{state[id]=e.target.checked;updateNet();};
+$('overlay').onchange=e=>{state.overlay=e.target.value;renderSolid();};
+$('animation').onchange=e=>{setPlaying(false);state.animation=e.target.value;renderSolid();};
+$('progress').oninput=e=>{setPlaying(false);setProgress(Number(e.target.value)/1000);};
+$('play').onclick=togglePlay;$('rewind').onclick=()=>{setPlaying(false);setProgress(0);};
+$('reset').onclick=()=>{state={...defaults};viewRotation=identity.slice();zoom=1;rebuild();};
+$('example').onclick=()=>{state={...defaults,solid:'irregular',method:'dfs'};viewRotation=identity.slice();zoom=1;rebuild();$('notice').textContent='Loaded the irregular hull with a depth-first keep-tree from Face 1.';};
+$('fit').onclick=cameraReset;
+function spherePoint(p){
+  const box=canvas.getBoundingClientRect(),r=Math.min(box.width,box.height)*.46;
+  const x=(p[0]-box.left-box.width/2)/r,y=(box.top+box.height/2-p[1])/r,d=x*x+y*y;
+  return d<=1?[x,y,Math.sqrt(1-d)]:unit([x,y,0]);
+}
+function arcRotation(from,to){
+  const d=clamp(dot(from,to),-1,1);
+  if(d<-.999999)return axisAngle(unit(cross(from,Math.abs(from[0])<.8?[1,0,0]:[0,1,0])),Math.PI);
+  return unit([...cross(from,to),1+d]);
+}
+const pointers=new Map();
+canvas.onpointerdown=e=>{if(e.button!==0)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{
+  const prev=pointers.get(e.pointerId);if(!prev)return;
+  const next=[e.clientX,e.clientY];
+  if(pointers.size===1){viewRotation=unit(product(arcRotation(spherePoint(prev),spherePoint(next)),viewRotation));}
+  else if(pointers.size===2){
+    const other=[...pointers].find(([id])=>id!==e.pointerId)[1];
+    const before=norm(sub(prev,other)),after=norm(sub(next,other));if(before>1)zoom=clamp(zoom*after/before,.35,3.5);
+  }
+  pointers.set(e.pointerId,next);renderSolid();
+};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>pointers.delete(e.pointerId);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*(e.deltaMode===1?.035:.0016)),.35,3.5);renderSolid();},{passive:false});
+canvas.ondblclick=cameraReset;
+canvas.onkeydown=e=>{
+  const turns={ArrowUp:[[1,0,0],-.12],ArrowDown:[[1,0,0],.12],ArrowLeft:[[0,1,0],-.12],ArrowRight:[[0,1,0],.12]};
+  if(turns[e.key])viewRotation=unit(product(axisAngle(...turns[e.key]),viewRotation));
+  else if(['+','=','-','_'].includes(e.key))zoom=clamp(zoom*(e.key==='-'||e.key==='_'?.89:1.12),.35,3.5);
+  else if(e.key==='Home')cameraReset();
+  else if(e.key===' ')togglePlay();
+  else return;
+  e.preventDefault();renderSolid();
+};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setPlaying(false);renderer=null;$('solidState').textContent='Restoring view…';});
+canvas.addEventListener('webglcontextrestored',()=>{renderer=makeGL(canvas);setProgress(state.progress);});
+new ResizeObserver(()=>{if(tree)renderSolid();}).observe(canvas);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlaying(false);});
+$('guideBtn').onclick=()=>$('guide').showModal();
+$('expandNet').onclick=()=>{
+  $('largeNet').innerHTML=svgDoc(drawing).replaceAll('netHatch','largeHatch');
+  const pairs=net.overlaps.map(o=>'F'+(o.i+1)+' and F'+(o.j+1));
+  $('overlapList').textContent=pairs.length?'Overlapping face pairs · '+pairs.join(', '):'No overlapping face interiors.';
+  $('netDialog').showModal();
+};
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.querySelector('.close-dialog').onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+}
+const exportMenu=$('exportMenu'),exportBtn=$('exportBtn');
+function menu(open){exportMenu.hidden=!open;exportBtn.setAttribute('aria-expanded',String(open));}
+exportBtn.onclick=()=>menu(exportMenu.hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.export-box'))menu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!exportMenu.hidden){menu(false);exportBtn.focus();}});
+function download(blob,filename){
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function exportNet(type){
+  menu(false);const d=drawing,filename=state.solid+'-'+state.method+'-'+(state.method==='steepest'?'cut':state.space)+'-net.'+type;
+  const svg=new Blob([svgDoc(d,true)],{type:'image/svg+xml;charset=utf-8'});
+  if(type==='svg'){download(svg,filename);return;}
+  const url=URL.createObjectURL(svg);
+  try{
+    const img=new Image();
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
+    const out=document.createElement('canvas'),factor=2400/Math.max(d.width,d.height);
+    out.width=Math.max(1,Math.round(d.width*factor));out.height=Math.max(1,Math.round(d.height*factor));
+    const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);
+    ctx.drawImage(img,0,0,out.width,out.height);
+    const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));
+    if(!blob)throw Error('PNG encoding failed');download(blob,filename);
+  }catch{alert('PNG export could not finish. You can still download the vector net as SVG.');}
+  finally{URL.revokeObjectURL(url);}
+}
+$('exportSvg').onclick=()=>exportNet('svg');$('exportPng').onclick=()=>exportNet('png');
+rebuild();
+
+</script>
+</body></html>
